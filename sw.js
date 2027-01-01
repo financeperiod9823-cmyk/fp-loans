@@ -1,5 +1,5 @@
 // FP Loans: keeps the app screens for offline use and shows reminders. Never stores client data.
-const CACHE = 'fploans-v2';
+const CACHE = 'fploans-v3';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('fploans-v') && x !== CACHE).map(x => caches.delete(x))))); self.clients.claim(); });
